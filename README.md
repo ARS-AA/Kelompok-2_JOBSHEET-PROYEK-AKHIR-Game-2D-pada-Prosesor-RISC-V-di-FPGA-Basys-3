@@ -76,3 +76,64 @@ Semester Gasal 2026/2027
 
 </td>
 <td width="50%" valign="top">
+### Pengembangan dan bonus
+- 🧭 Menu utama, **Hangar** pemilihan pesawat dan warna, layar jeda, layar game over dan victory
+- 🎚️ 3 mode: **Classic** (5 gelombang), **Boss Rush** (3 boss), **Survival** (tanpa akhir)
+- 🛩️ 3 pesawat dengan **ulti berbeda** (VIPER, STRIKER, TITAN) + pesawat rahasia GALAGA-X
+- 🔫 Musuh **menembak balik** secara acak, boss menembak tiga peluru menyebar
+- 🛡️ **3 perisai** yang bisa hancur, meteor jatuh, dan 5 jenis **power-up**
+- 🔥 **Combo** skor hingga ×4, bar energi ulti, UFO misterius
+- 👾 Sprite musuh berbeda per baris dengan **animasi 2 frame**
+- ❤️ Nyawa, skor tertinggi, **LED** menunjukkan nyawa, mode, dan energi ulti
+- 🕹️ Easter egg **Konami Code**
+
+</td>
+</tr>
+</table>
+
+### Mode permainan
+
+| Mode | Isi |
+|------|-----|
+| **Classic** | 21 musuh per gelombang, 5 gelombang. Menang bila gelombang ke-5 selesai |
+| **Boss Rush** | 3 stage melawan kapal induk. Nyawa boss 32, 64, lalu 128, dan makin cepat tiap stage |
+| **Survival** | Gelombang tanpa akhir. Meteor lebih banyak (maks. 5), lebih sering dan lebih cepat, perisai dibatasi lebih lemah |
+
+Tingkat kesulitan: **Santai**, **Normal**, **Ganas**. Pengaturan ini memengaruhi frekuensi tembakan musuh, jarak waktu meteor, dan kecepatan formasi.
+
+### Model Pesawat
+
+| Pesawat | Ciri | Ulti |
+|---------|------|------|
+| **VIPER** | Seimbang, perisai 6 | Fire Volley: tiga bola api |
+| **STRIKER** | Cepat, tembakan cepat, perisai 4 | Meteor Rain: hujan meteor berapi |
+| **TITAN** | Lebih lambat, 4 nyawa, perisai 8 | Inferno Beam: semburan api lurus + memulihkan perisai |
+| **GALAGA-X** | Rahasia (Konami Code): tembakan kembar, 4 nyawa, energi ulti penuh | Galaxy Swarm: lima bola api menyebar |
+
+### Musuh, rintangan, dan power-up
+
+- **Formasi musuh** punya 3 bentuk sprite (UFO, kepiting, drone). Poin per musuh: baris atas 3, tengah 2, bawah 1.
+- **Meteor** jatuh dari atas, dapat ditembak, dan merusak perisai.
+- **UFO misterius** melintas di atas layar: 20 poin dan sebuah power-up bila tertembak.
+- **Combo** menghancurkan musuh beruntun melipatgandakan skor hingga ×4. **Ulti** aktif 3 detik, membuat pesawat kebal, dan membersihkan peluru musuh serta meteor.
+
+| Kapsul | Efek |
+|--------|------|
+| **D** (kuning) | Tembakan ganda, 7 detik |
+| **R** (oranye) | Rapid fire, 7 detik |
+| **S** (cyan) | Memulihkan semua perisai |
+| **H** (hijau) | Menambah 1 nyawa (bila penuh: +15 skor) |
+| **U** (ungu) | Menambah energi ulti +40 |
+
+## 🎹 Kontrol
+
+| Layar | Tombol |
+|---|---|
+| **Menu** | `A/D` atau `←/→` pilih mode · `W/S` atau `↑/↓` pilih kesulitan · `C` Hangar · `Enter`/`Spasi` mulai |
+| **Hangar** | `A/D` atau `←/→` ganti pesawat · `W/S` atau `↑/↓` ganti warna · `Enter`/`Spasi` terbang · `Esc` kembali |
+| **Bermain** | `WASD` atau `↑↓←→` gerak · `Spasi` tembak (tahan = terus menembak) · `Spasi`+`Enter` bersamaan = Ulti (bila bar penuh) · `P`/`Esc` jeda |
+| **Jeda** | `P`/`Enter`/`Spasi` lanjut · `Esc` menu |
+| **Game over / Victory** | `Enter`/`Spasi` main lagi · `Esc` menu |
+| **Board Basys 3** | `btnU/D/L/R` = panah · `btnC` = Enter/Spasi · **`SW15` atas = reset, bawah = jalan** |
+
+Konami Code di menu (`↑ ↑ ↓ ↓ ← → ← →`) membuka **1981 Retro Mode** dan pesawat GALAGA-X.
