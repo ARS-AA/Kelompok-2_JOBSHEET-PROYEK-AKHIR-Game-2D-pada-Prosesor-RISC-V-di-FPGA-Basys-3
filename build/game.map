@@ -1,0 +1,275 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\msys64\tmp\ccKsGTHr.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccKsGTHr.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccKsGTHr.o
+ .text          0x00000000        0x0 C:\msys64\tmp\cc2QjJY1.o
+ .data          0x00000000        0x0 C:\msys64\tmp\cc2QjJY1.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\cc2QjJY1.o
+ .text          0x00000000        0x0 C:\msys64\tmp\cc4Q80sU.o
+ .data          0x00000000        0x0 C:\msys64\tmp\cc4Q80sU.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\cc4Q80sU.o
+ .text.fb_get   0x00000000       0x40 C:\msys64\tmp\cc4Q80sU.o
+ .text.fb_hex   0x00000000       0x74 C:\msys64\tmp\cc4Q80sU.o
+ .text          0x00000000        0x0 C:\msys64\tmp\cclSCHyX.o
+ .data          0x00000000        0x0 C:\msys64\tmp\cclSCHyX.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\cclSCHyX.o
+ .text.memset   0x00000000       0x1c C:\msys64\tmp\cclSCHyX.o
+ .text.memcpy   0x00000000       0x24 C:\msys64\tmp\cclSCHyX.o
+ .text.memmove  0x00000000       0x4c C:\msys64\tmp\cclSCHyX.o
+ .text.memcmp   0x00000000       0x34 C:\msys64\tmp\cclSCHyX.o
+ .text          0x00000000        0x0 C:\msys64\tmp\cccYhNUc.o
+ .data          0x00000000        0x0 C:\msys64\tmp\cccYhNUc.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\cccYhNUc.o
+ .text.key_last_event
+                0x00000000        0xc C:\msys64\tmp\cccYhNUc.o
+ .text.sw_read  0x00000000       0x14 C:\msys64\tmp\cccYhNUc.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x00000000         0x00008000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\msys64\tmp\ccKsGTHr.o
+LOAD C:\msys64\tmp\cc2QjJY1.o
+LOAD C:\msys64\tmp\cc4Q80sU.o
+LOAD C:\msys64\tmp\cclSCHyX.o
+LOAD C:\msys64\tmp\cccYhNUc.o
+
+.text           0x00000000     0x5588
+ *(.text.start)
+ .text.start    0x00000000       0x34 C:\msys64\tmp\ccKsGTHr.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text.erase_box
+                0x00000034       0x78 C:\msys64\tmp\cc2QjJY1.o
+ .text.draw_retro_cabinet_frame
+                0x000000ac       0xac C:\msys64\tmp\cc2QjJY1.o
+ .text.spawn_enemy_bullet.constprop.0
+                0x00000158       0x7c C:\msys64\tmp\cc2QjJY1.o
+ .text.spawn_ult_proj.constprop.0
+                0x000001d4       0x70 C:\msys64\tmp\cc2QjJY1.o
+ .text.spawn_player_bullet.constprop.0
+                0x00000244       0x98 C:\msys64\tmp\cc2QjJY1.o
+ .text.spawn_particles.part.0.constprop.0
+                0x000002dc      0x154 C:\msys64\tmp\cc2QjJY1.o
+ .text.spawn_powerup.constprop.0
+                0x00000430      0x140 C:\msys64\tmp\cc2QjJY1.o
+ .text.draw_hud.constprop.0
+                0x00000570      0x2b4 C:\msys64\tmp\cc2QjJY1.o
+ .text.clear_projectiles.constprop.0
+                0x00000824       0xdc C:\msys64\tmp\cc2QjJY1.o
+ .text.spawn_wave.constprop.0
+                0x00000900      0x160 C:\msys64\tmp\cc2QjJY1.o
+ .text.init_stars.constprop.0
+                0x00000a60       0xb8 C:\msys64\tmp\cc2QjJY1.o
+ .text.update_leds.constprop.0
+                0x00000b18      0x11c C:\msys64\tmp\cc2QjJY1.o
+ .text.damage_player.constprop.0
+                0x00000c34       0xb4 C:\msys64\tmp\cc2QjJY1.o
+ .text.damage_boss.constprop.0
+                0x00000ce8       0xd4 C:\msys64\tmp\cc2QjJY1.o
+ .text.start_new_game.constprop.0
+                0x00000dbc      0x1f0 C:\msys64\tmp\cc2QjJY1.o
+ .text.kill_enemy.constprop.0
+                0x00000fac      0x214 C:\msys64\tmp\cc2QjJY1.o
+ .text.game_draw.constprop.0
+                0x000011c0     0x18a0 C:\msys64\tmp\cc2QjJY1.o
+ .text.startup.main
+                0x00002a60     0x2198 C:\msys64\tmp\cc2QjJY1.o
+                0x00002a60                main
+ .text.fb_clear
+                0x00004bf8       0x34 C:\msys64\tmp\cc4Q80sU.o
+                0x00004bf8                fb_clear
+ .text.fb_pixel
+                0x00004c2c       0x34 C:\msys64\tmp\cc4Q80sU.o
+                0x00004c2c                fb_pixel
+ .text.fb_rect  0x00004c60       0x84 C:\msys64\tmp\cc4Q80sU.o
+                0x00004c60                fb_rect
+ .text.fb_frame
+                0x00004ce4       0xa4 C:\msys64\tmp\cc4Q80sU.o
+                0x00004ce4                fb_frame
+ .text.fb_sprite
+                0x00004d88       0xa0 C:\msys64\tmp\cc4Q80sU.o
+                0x00004d88                fb_sprite
+ .text.fb_text_big
+                0x00004e28      0x208 C:\msys64\tmp\cc4Q80sU.o
+                0x00004e28                fb_text_big
+ .text.fb_text  0x00005030        0x8 C:\msys64\tmp\cc4Q80sU.o
+                0x00005030                fb_text
+ .text.fb_text_width
+                0x00005038       0x44 C:\msys64\tmp\cc4Q80sU.o
+                0x00005038                fb_text_width
+ .text.fb_number
+                0x0000507c       0xf8 C:\msys64\tmp\cc4Q80sU.o
+                0x0000507c                fb_number
+ .text.key_down
+                0x00005174       0x20 C:\msys64\tmp\cc4Q80sU.o
+                0x00005174                key_down
+ .text.key_pressed
+                0x00005194       0x34 C:\msys64\tmp\cc4Q80sU.o
+                0x00005194                key_pressed
+ .text.hal_merge_buttons
+                0x000051c8       0x6c C:\msys64\tmp\cc4Q80sU.o
+                0x000051c8                hal_merge_buttons
+ .text.score_show
+                0x00005234       0xa8 C:\msys64\tmp\cc4Q80sU.o
+                0x00005234                score_show
+ .text.__mulsi3
+                0x000052dc       0x30 C:\msys64\tmp\cclSCHyX.o
+                0x000052dc                __mulsi3
+ .text.__udivsi3
+                0x0000530c       0x4c C:\msys64\tmp\cclSCHyX.o
+                0x0000530c                __udivsi3
+ .text.__umodsi3
+                0x00005358       0x3c C:\msys64\tmp\cclSCHyX.o
+                0x00005358                __umodsi3
+ .text.__divsi3
+                0x00005394       0x78 C:\msys64\tmp\cclSCHyX.o
+                0x00005394                __divsi3
+ .text.__modsi3
+                0x0000540c       0x6c C:\msys64\tmp\cclSCHyX.o
+                0x0000540c                __modsi3
+ .text.hal_init
+                0x00005478       0x4c C:\msys64\tmp\cccYhNUc.o
+                0x00005478                hal_init
+ .text.wait_vsync
+                0x000054c4       0x64 C:\msys64\tmp\cccYhNUc.o
+                0x000054c4                wait_vsync
+ .text.frame_count
+                0x00005528        0xc C:\msys64\tmp\cccYhNUc.o
+                0x00005528                frame_count
+ .text.rand16   0x00005534       0x3c C:\msys64\tmp\cccYhNUc.o
+                0x00005534                rand16
+ .text.seg7_hex
+                0x00005570        0xc C:\msys64\tmp\cccYhNUc.o
+                0x00005570                seg7_hex
+ .text.led_set  0x0000557c        0xc C:\msys64\tmp\cccYhNUc.o
+                0x0000557c                led_set
+
+.rodata         0x00005588      0x440
+ *(.rodata .rodata.* .srodata .srodata.*)
+ .rodata.draw_hud.constprop.0.str1.4
+                0x00005588      0x316 C:\msys64\tmp\cc2QjJY1.o
+                                 0x18 (size before relaxing)
+ .rodata.game_draw.constprop.0.str1.4
+                0x0000589e        0x0 C:\msys64\tmp\cc2QjJY1.o
+                                0x2fd (size before relaxing)
+ .rodata.str1.4
+                0x0000589e        0x0 C:\msys64\tmp\cc2QjJY1.o
+                                  0xa (size before relaxing)
+ *fill*         0x0000589e        0x2 
+ .rodata.CSWTCH.95
+                0x000058a0       0x10 C:\msys64\tmp\cc2QjJY1.o
+ .srodata.CSWTCH.94
+                0x000058b0        0x4 C:\msys64\tmp\cc2QjJY1.o
+ .srodata.seq.0
+                0x000058b4        0x8 C:\msys64\tmp\cc2QjJY1.o
+ .srodata.SPR_BOSS_R
+                0x000058bc        0x6 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058c2        0x2 
+ .srodata.SPR_BOSS_C
+                0x000058c4        0x6 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058ca        0x2 
+ .srodata.SPR_BOSS_L
+                0x000058cc        0x6 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058d2        0x2 
+ .srodata.SPR_FMETEOR
+                0x000058d4        0x6 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058da        0x2 
+ .srodata.SPR_FIREBALL
+                0x000058dc        0x6 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058e2        0x2 
+ .srodata.SPR_HEART
+                0x000058e4        0x5 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058e9        0x3 
+ .srodata.SPR_ROCK
+                0x000058ec        0x5 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058f1        0x3 
+ .srodata.SPR_MYSTERY
+                0x000058f4        0x5 C:\msys64\tmp\cc2QjJY1.o
+ *fill*         0x000058f9        0x3 
+ .rodata.SPR_DRONE
+                0x000058fc        0xc C:\msys64\tmp\cc2QjJY1.o
+ .rodata.SPR_CRAB
+                0x00005908        0xc C:\msys64\tmp\cc2QjJY1.o
+ .rodata.SPR_UFO
+                0x00005914        0xc C:\msys64\tmp\cc2QjJY1.o
+ .srodata.SHIP_COLORS
+                0x00005920        0x4 C:\msys64\tmp\cc2QjJY1.o
+ .rodata.SPR_SHIPS
+                0x00005924       0x18 C:\msys64\tmp\cc2QjJY1.o
+ .srodata.map.0
+                0x0000593c        0x5 C:\msys64\tmp\cc4Q80sU.o
+ *fill*         0x00005941        0x3 
+ .rodata.font3x5
+                0x00005944       0x80 C:\msys64\tmp\cc4Q80sU.o
+ .srodata.hal_fb
+                0x000059c4        0x4 C:\msys64\tmp\cccYhNUc.o
+                0x000059c4                hal_fb
+
+.rela.dyn       0x000059c8        0x0
+ .rela.text.start
+                0x000059c8        0x0 C:\msys64\tmp\ccKsGTHr.o
+
+.data           0x000059c8        0x4
+ *(.data .data.*)
+                0x000061c8                        __global_pointer$ = (. + 0x800)
+ *(.sdata .sdata.*)
+ .sdata.rng_state
+                0x000059c8        0x4 C:\msys64\tmp\cccYhNUc.o
+
+.bss            0x000059cc      0x484
+                0x000059cc                        __bss_start = .
+ *(.sbss .sbss.* .bss .bss.* COMMON)
+ .bss.g_game    0x000059cc      0x444 C:\msys64\tmp\cc2QjJY1.o
+ .bss.hal_keys_prev
+                0x00005e10       0x20 C:\msys64\tmp\cc4Q80sU.o
+                0x00005e10                hal_keys_prev
+ .bss.hal_keys_now
+                0x00005e30       0x20 C:\msys64\tmp\cc4Q80sU.o
+                0x00005e30                hal_keys_now
+                0x00005e50                        . = ALIGN (0x4)
+                0x00005e50                        __bss_end = .
+                0x00008000                        __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00001000                        __stack_size_min = 0x1000
+                0x00000001                        ASSERT (((__bss_end + __stack_size_min) <= __stack_top), Program terlalu besar: sisa untuk stack kurang dari 4 KB)
+OUTPUT(build/game.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x1c
+ .riscv.attributes
+                0x00000000       0x1a C:\msys64\tmp\ccKsGTHr.o
+ .riscv.attributes
+                0x0000001a       0x1c C:\msys64\tmp\cc2QjJY1.o
+ .riscv.attributes
+                0x00000036       0x1c C:\msys64\tmp\cc4Q80sU.o
+ .riscv.attributes
+                0x00000052       0x1c C:\msys64\tmp\cclSCHyX.o
+ .riscv.attributes
+                0x0000006e       0x1c C:\msys64\tmp\cccYhNUc.o
+
+.comment        0x00000000       0x33
+ .comment       0x00000000       0x33 C:\msys64\tmp\cc2QjJY1.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\cc4Q80sU.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\cclSCHyX.o
+                                 0x34 (size before relaxing)
+ .comment       0x00000033        0x0 C:\msys64\tmp\cccYhNUc.o
+                                 0x34 (size before relaxing)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\cc2QjJY1.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\cc4Q80sU.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\cclSCHyX.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\cccYhNUc.o
