@@ -17,7 +17,7 @@ Semester Gasal 2026/2027
 
 **Kelas C1 · Kelompok 02**
 
-[🎬 Video Demo](https://youtu.be/6bDPEk55VAM?si=nqaRaLJYWXSjpmeY) · [📊 Laporan Timing](release/timing_summary.txt) · [📈 Utilisasi FPGA](release/utilization.txt)
+[🎬 Video Demo](https://youtu.be/6bDPEk55VAM?si=f8t1HXM9W1ib1YXz) · [📊 Laporan Timing](release/timing_summary.txt) · [📈 Utilisasi FPGA](release/utilization.txt)
 
 <br>
 
