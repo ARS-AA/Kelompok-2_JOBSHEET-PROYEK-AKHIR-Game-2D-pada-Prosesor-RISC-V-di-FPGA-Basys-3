@@ -1,4 +1,3 @@
-# Kelompok-2_JOBSHEET-PROYEK-AKHIR-Game-2D-pada-Prosesor-RISC-V-di-FPGA-Basys-3
 <div align="center">
 
 # 🚀 SPACE RV32
@@ -76,6 +75,7 @@ Semester Gasal 2026/2027
 
 </td>
 <td width="50%" valign="top">
+    
 ### Pengembangan dan bonus
 - 🧭 Menu utama, **Hangar** pemilihan pesawat dan warna, layar jeda, layar game over dan victory
 - 🎚️ 3 mode: **Classic** (5 gelombang), **Boss Rush** (3 boss), **Survival** (tanpa akhir)
