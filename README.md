@@ -216,3 +216,77 @@ flowchart TB
     class CPU,BUS core
     class KB,M1,FB,VGA,SEG,TIM,MISC dev
 ```
+## ⏲️ Tugas Hardware: Periferal Timer Siklus
+
+Penghitung siklus clock **32 bit** yang dapat dibaca CPU, dipakai mengukur waktu eksekusi game. Naik 1 per siklus (25 MHz → 1 hitungan = 40 ns). Membaca alamat `0x2000_0020` memberi nilai hitungan; menulis apa saja menolkannya.
+
+| Berkas | Fungsi |
+|---|---|
+| `hw/periph/cycle_timer.vhd` | Penghitung 32 bit |
+| `hw/top/soc.vhd` | Dekoder MMIO baca/tulis di `0x2000_0020` |
+| `hw/sim/tb_timer.vhd` | Testbench unit (`make simtimer`): reset, hitung, nolkan, luapan, 25.000 siklus = 1 ms |
+| `sw/common/hal.h` · `sw/hal_rv.c` · `sw/hal_pc.c` | `cycle_count()` dan `cycle_reset()` |
+| `sw/timer_test/` | Uji di inti RISC-V: loop ALU 4 siklus/iterasi, loop load 7 siklus/iterasi, reset, 1 frame VGA = 420.000 siklus |
+| `sw/game_profile/` | Mengukur siklus `game_input`, `game_update`, `game_draw` pada game yang berjalan |
+
+### Hasil pengukuran
+
+Tiga baris pertama diukur lewat simulasi GHDL pada inti RISC-V. Baris profil game diisi dari hasil pengukuran game ini di Basys 3.
+
+| Pengukuran | Harapan | Simulasi|**
+|---|--:|--:|--:|
+| Loop ALU, 200 iterasi | 800 | **800** ✅ | 
+| Loop load, 200 iterasi | 1.400 | **1.400** ✅ | 
+| Satu frame VGA | 420.000 | **419.998** ✅ | 
+| **Satu frame total (maks, bermain)** | ≤ 420.000 | **420.000**| 
+
+## 📊 Sumber Daya FPGA
+
+Dari `release/utilization.txt` dan `release/timing_summary.txt` (xc7a35tcpg236-1):
+
+| Sumber daya | Terpakai | Tersedia | Persentase |
+|---|--:|--:|--:|
+| Slice LUT | 1.713 | 20.800 | 8,24% |
+| Slice Register (FF) | 650 | 41.600 | 1,56% |
+| Block RAM Tile | 16 | 50 | 32,00% |
+| DSP | 0 | 90 | 0% |
+| **WNS** | **+21,364 ns** | | timing terpenuhi di 25 MHz |
+
+Timer menambah hanya **+14 LUT dan +32 FF** (sebesar lebar penghitung). Block RAM: memori utama 8 RAMB36, framebuffer 8 RAMB36.
+
+## ⚙️ Catatan Teknis RISC-V
+
+- **Memory-mapped I/O.** Game hanya berinteraksi dengan hardware lewat fungsi HAL: framebuffer (`0x1000_0000`), tombol keyboard, LED, 7-segment, penghitung frame (60 Hz), dan LFSR untuk angka acak.
+- **Tanpa kali/bagi variabel.** RV32I tidak punya instruksi kali dan bagi, jadi logika game memakai geser bit (`<<`, `>>`) dan penjumlahan. Hasil pemeriksaan `build/game.lst`: pemanggilan `__mulsi3`, `__divsi3`, `__modsi3`, `__udivsi3`, dan `__umodsi3` hanya berasal dari fungsi bawaan kit (`score_show`, `fb_number`, `fb_text_width`), tidak ada dari logika game.
+- **Dirty rectangle.** `fb_clear()` hanya dipakai saat pindah layar. Selama bermain, hanya objek yang berubah yang dihapus dan digambar ulang, supaya layar tidak berkedip.
+- **Memori.** Program 22.988 byte (**70% dari 32 KB**), dengan segmen `.bss` 1.156 byte (total program + data 24.144 byte), di bawah batas sekitar 28 KB.
+- Data game disimpan dalam array struct (musuh, peluru, meteor, power-up, partikel) pada variabel statis.
+
+## 📁 Struktur Repositori
+
+```
+hw/              VHDL: inti RV32I, memori, periferal, SoC, testbench, skrip Vivado
+sw/game/         game.c (SPACE RV32)
+sw/common/       HAL, font, gfx, libmini
+sw/timer_test/   uji periferal timer
+sw/game_profile/ profil siklus game
+release/         rv32_game.bit, utilization.txt, timing_summary.txt
+docs/            screenshot game
+```
+
+## 🤖 Pengungkapan Penggunaan AI dan Sumber
+- Kode awal: **RV32 Game Kit** dari dosen pengampu (Faris Yusuf Baktiar, M.Cs.).
+- Alat bantu AI yang dipakai kelompok:
+
+| Alat bantu AI | Dipakai untuk |
+|---|---|
+| **Claude (Anthropic)** | Memandu langkah kerja proyek (instalasi tools, repositori GitHub, Vivado, pembuatan bitstream, pemecahan masalah); memeriksa hasil build dan pemanggilan perkalian/pembagian software; menyusun naskah presentasi dan README. Untuk tugas hardware: merancang dan menguji periferal timer (`cycle_timer.vhd`, `tb_timer.vhd`, `timer_test`, `game_profile`) |
+| **Gemini** | Memandu untuk pembuatan kode program fitur-fitur game |
+
+## Referensi
+
+- S. Harris & D. Harris, *Digital Design and Computer Architecture: RISC-V Edition*, 2021 (Bab 6, 7, 9).
+- F. Bruno, *FPGA Programming for Beginners*, 2021 (Bab 9 VGA, Bab 10 keyboard).
+- Digilent, *Basys 3 Reference Manual*.
+
+</details>
