@@ -207,7 +207,8 @@ flowchart TB
     KB["Keyboard USB<br/>PS/2 lewat PIC24"] --> BUS
     BUS <--> M1["Memori utama<br/>32 KB, 8 RAMB36"]
     BUS <--> FB["Framebuffer 160×120<br/>RGB332, 8 RAMB36"]
-    FB --> VGA["VGA 640×480 @ 60 Hz"]    BUS --> SEG["7-segment · LED"]
+    FB --> VGA["VGA 640×480 @ 60 Hz"]
+    BUS --> SEG["7-segment · LED"]
     BUS <--> TIM["Timer siklus 32 bit<br/>0x2000_0020"]
     BUS <--> MISC["FRAME · RAND · BTN · SW"]
     classDef core fill:#EEEDFE,stroke:#534AB7,color:#26215C
