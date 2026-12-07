@@ -137,3 +137,81 @@ Tingkat kesulitan: **Santai**, **Normal**, **Ganas**. Pengaturan ini memengaruhi
 | **Board Basys 3** | `btnU/D/L/R` = panah · `btnC` = Enter/Spasi · **`SW15` atas = reset, bawah = jalan** |
 
 Konami Code di menu (`↑ ↑ ↓ ↓ ← → ← →`) membuka **1981 Retro Mode** dan pesawat GALAGA-X.
+### Indikator di board
+
+| Perangkat | Isi |
+|-----------|-----|
+| **VGA** | Skor, gelombang/stage, kombo, bar ulti, nyawa (ikon hati) |
+| **7-segment** | Dua digit kiri: nomor gelombang. Dua digit kanan: skor (ditampilkan maks. 99) |
+| **LED0–3** | Sisa nyawa |
+| **LED4–5** | Mode permainan |
+| **LED6 / LED7** | Rapid fire / tembakan ganda aktif |
+| **LED8–11** | Berkedip saat ulti aktif |
+| **LED12–15** | Isi energi ulti (berkedip semua saat penuh) |
+
+<details>
+<summary><b>Alur layar game (state machine)</b></summary>
+
+```mermaid
+stateDiagram-v2
+    [*] --> MENU
+    MENU --> HANGAR: C
+    HANGAR --> MENU: Esc
+    MENU --> PLAY: Enter / Spasi
+    HANGAR --> PLAY: Enter / Spasi
+    PLAY --> PAUSE: P / Esc
+    PAUSE --> PLAY: P / Enter / Spasi
+    PAUSE --> MENU: Esc
+    PLAY --> GAMEOVER: nyawa habis / musuh mencapai perisai  PLAY --> VICTORY: Classic gelombang 5 / boss ke-3 kalah
+    GAMEOVER --> PLAY: Enter / Spasi
+    GAMEOVER --> MENU: Esc
+    VICTORY --> PLAY: Enter / Spasi
+    VICTORY --> MENU: Esc
+```
+
+Di kode, GAMEOVER dan VICTORY adalah satu state (`ST_GAMEOVER`) dengan penanda `victory`.
+
+</details>
+
+## 🛠️ Cara Build
+
+Perintah dijalankan dari terminal **MSYS2 UCRT64** (Windows) di folder repositori.
+
+**1. Uji cepat di laptop** (SDL2; `F12` = screenshot)
+```bash
+make pc APP=game
+```
+
+**2. Compile untuk RISC-V**
+```bash
+make rv APP=game
+```
+
+**3. Bitstream di Vivado 2026.1** (Window → Tcl Console, gunakan `/`)
+```tcl
+cd C:/Proyek_Kelompok 2/rv32-game-kitsource hw/vivado/create_project.tcl
+source hw/vivado/build_bitstream.tcl
+```
+
+**4. Program board:** Hardware Manager → Auto Connect → Program Device → `release/rv32_game.bit`, lalu turunkan **SW15**.
+
+> Setiap kali `game.c` berubah: ulangi `make rv APP=game`, lalu Generate Bitstream lagi. Program + data harus di bawah batas **28 KB** (4 KB sisanya untuk stack).
+>
+> Simulasi SoC dengan GHDL (opsional): `make sim APP=game FRAMES=3`
+
+## 🧠 Arsitektur SoC
+
+```mermaid
+flowchart TB
+    CPU["Inti RV32I<br/>multi-cycle, 25 MHz"] <--> BUS{{"Bus MMIO"}}
+    KB["Keyboard USB<br/>PS/2 lewat PIC24"] --> BUS
+    BUS <--> M1["Memori utama<br/>32 KB, 8 RAMB36"]
+    BUS <--> FB["Framebuffer 160×120<br/>RGB332, 8 RAMB36"]
+    FB --> VGA["VGA 640×480 @ 60 Hz"]    BUS --> SEG["7-segment · LED"]
+    BUS <--> TIM["Timer siklus 32 bit<br/>0x2000_0020"]
+    BUS <--> MISC["FRAME · RAND · BTN · SW"]
+    classDef core fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    classDef dev fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+    class CPU,BUS core
+    class KB,M1,FB,VGA,SEG,TIM,MISC dev
+```
